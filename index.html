@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HK Tennis Courts - Real-Time Availability</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <h1>HK Tennis Courts - Real-Time Availability</h1>
+            <div class="header-info">
+                <div class="time-info">
+                    <span class="current-time" id="currentTime"></span>
+                    <span class="last-updated" id="lastUpdated">Last updated: --:--</span>
+                </div>
+                <div class="refresh-controls">
+                    <span class="countdown" id="countdown">Next refresh in: 5:00</span>
+                    <button class="btn btn--primary btn--sm" id="manualRefresh">
+                        <span class="refresh-icon">↻</span> Refresh
+                    </button>
+                </div>
+            </div>
+        </header>
+
+        <!-- Demo Mode Banner -->
+        <div class="demo-banner" id="demoBanner" style="display: none;">
+            <span class="status status--warning">Demo Mode</span>
+            <span>API unavailable - showing demo data</span>
+        </div>
+
+        <!-- Loading Indicator -->
+        <div class="loading-indicator" id="loadingIndicator" style="display: none;">
+            <div class="loading-spinner"></div>
+            <span>Loading court data...</span>
+        </div>
+
+        <!-- Search and Filters -->
+        <div class="filters-section">
+            <div class="search-group">
+                <label for="searchInput" class="form-label">Search Courts</label>
+                <input type="text" class="form-control" id="searchInput" placeholder="Search by venue name...">
+            </div>
+            
+            <div class="filters-group">
+                <div class="filter-item">
+                    <label for="districtFilter" class="form-label">District</label>
+                    <select class="form-control" id="districtFilter">
+                        <option value="">All Districts</option>
+                        <option value="Hong Kong Island">Hong Kong Island</option>
+                        <option value="Kowloon">Kowloon</option>
+                        <option value="New Territories">New Territories</option>
+                    </select>
+                </div>
+                
+                <div class="filter-item">
+                    <label for="courtTypeFilter" class="form-label">Court Type</label>
+                    <select class="form-control" id="courtTypeFilter">
+                        <option value="">All Types</option>
+                        <option value="Indoor">Indoor</option>
+                        <option value="Outdoor">Outdoor</option>
+                        <option value="Outdoor with Lighting">Outdoor with Lighting</option>
+                    </select>
+                </div>
+                
+                <div class="filter-item">
+                    <label for="availabilityFilter" class="form-label">Availability</label>
+                    <select class="form-control" id="availabilityFilter">
+                        <option value="">All Status</option>
+                        <option value="available">Available Now</option>
+                        <option value="limited">Limited Availability</option>
+                        <option value="full">Fully Booked</option>
+                    </select>
+                </div>
+            </div>
+        </div>
+
+        <!-- Courts Grid -->
+        <div class="courts-grid" id="courtsGrid">
+            <!-- Court cards will be dynamically inserted here -->
+        </div>
+
+        <!-- No Results Message -->
+        <div class="no-results" id="noResults" style="display: none;">
+            <h3>No courts found</h3>
+            <p>Try adjusting your search or filter criteria.</p>
+        </div>
+
+        <!-- Color Legend -->
+        <div class="legend">
+            <h4>Availability Legend</h4>
+            <div class="legend-items">
+                <div class="legend-item">
+                    <span class="legend-color available"></span>
+                    <span>Available</span>
+                </div>
+                <div class="legend-item">
+                    <span class="legend-color limited"></span>
+                    <span>Limited</span>
+                </div>
+                <div class="legend-item">
+                    <span class="legend-color full"></span>
+                    <span>Fully Booked</span>
+                </div>
+                <div class="legend-item">
+                    <span class="legend-color past"></span>
+                    <span>Past/Closed</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
