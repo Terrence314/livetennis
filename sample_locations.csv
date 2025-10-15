@@ -1,0 +1,6 @@
+id,name,district,address,courtType,totalCourts,contact
+"hk001","Victoria Park Tennis Courts","Hong Kong Island","1 Hing Fat Street, Causeway Bay","Outdoor with Lighting","14","2890 5824"
+"kl001","King's Park Tennis Courts","Kowloon","12 Wylie Road, Yau Ma Tei","Outdoor","6","2385 7513"
+"nt001","Sha Tin Sports Centre","New Territories","1 Yuen Wo Road, Sha Tin","Indoor","4","2605 4540"
+"hk002","Happy Valley Recreation Ground","Hong Kong Island","6 Shan Kwong Road, Happy Valley","Outdoor","8","2574 9122"
+"kl002","Kowloon Park Tennis Courts","Kowloon","22 Austin Road, Tsim Sha Tsui","Outdoor with Lighting","10","2724 3344"

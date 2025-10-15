@@ -31,6 +31,34 @@
             <span>API unavailable - showing demo data</span>
         </div>
 
+        <!-- CSV Upload Section -->
+        <div class="upload-section">
+            <div class="upload-header">
+                <h2>Import Location Data</h2>
+                <p class="upload-description">Upload a CSV file to update tennis court location information</p>
+            </div>
+            <div class="upload-controls">
+                <div class="file-input-wrapper">
+                    <input type="file" id="csvFileInput" accept=".csv" class="file-input">
+                    <label for="csvFileInput" class="file-input-label">
+                        <span class="file-icon">📄</span>
+                        <span id="fileName">Choose CSV file...</span>
+                    </label>
+                </div>
+                <button class="btn btn--primary" id="uploadBtn" disabled>
+                    <span>📤</span> Import Data
+                </button>
+                <button class="btn btn--secondary" id="downloadTemplateBtn">
+                    <span>⬇️</span> Download Template
+                </button>
+            </div>
+            <div class="upload-info">
+                <p><strong>CSV Format:</strong> id, name, district, address, courtType, totalCourts, contact</p>
+                <p class="upload-note">Note: Upload will update existing venues (by id) or add new ones</p>
+            </div>
+            <div class="upload-feedback" id="uploadFeedback" style="display: none;"></div>
+        </div>
+
         <!-- Loading Indicator -->
         <div class="loading-indicator" id="loadingIndicator" style="display: none;">
             <div class="loading-spinner"></div>
