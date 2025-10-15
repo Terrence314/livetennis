@@ -37,6 +37,21 @@
             <span>Loading court data...</span>
         </div>
 
+        <!-- CSV Importer -->
+        <div class="filters-section uploader-section" id="csvUploader">
+            <h2>Import Locations via CSV</h2>
+            <p>Upload a CSV to add or update location information. Required headers: <code>id,name,district,address,courtType,totalCourts,contact</code></p>
+            <div class="uploader-controls">
+                <input type="file" class="form-control" id="csvFileInput" accept=".csv" aria-label="Choose CSV file" />
+                <div class="uploader-buttons">
+                    <button class="btn btn--primary btn--sm" id="csvImportBtn">Import CSV</button>
+                    <button class="btn btn--outline btn--sm" id="csvTemplateBtn">Download CSV template</button>
+                    <button class="btn btn--secondary btn--sm" id="csvClearBtn" style="display: none;">Clear CSV mode</button>
+                </div>
+                <div class="csv-status" id="csvStatus" aria-live="polite"></div>
+            </div>
+        </div>
+
         <!-- Search and Filters -->
         <div class="filters-section">
             <div class="search-group">
@@ -112,6 +127,8 @@
         </div>
     </div>
 
+    <!-- CSV Parser -->
+    <script src="https://cdn.jsdelivr.net/npm/papaparse@5.4.1/papaparse.min.js"></script>
     <script src="app.js"></script>
 </body>
 </html>

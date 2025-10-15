@@ -761,6 +761,36 @@ select.form-control {
   box-shadow: var(--shadow-sm);
 }
 
+/* CSV Uploader */
+.uploader-section h2 {
+  margin: var(--space-8) 0 var(--space-16);
+}
+
+.uploader-controls {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-12);
+}
+
+.uploader-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-12);
+}
+
+.csv-status {
+  font-size: var(--font-size-sm);
+  color: var(--color-text-secondary);
+}
+
+.csv-status.success {
+  color: var(--color-success);
+}
+
+.csv-status.error {
+  color: var(--color-error);
+}
+
 .search-group {
   margin-bottom: var(--space-20);
 }
