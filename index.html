@@ -5,6 +5,8 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>HK Tennis Courts - Real-Time Availability</title>
     <link rel="stylesheet" href="style.css">
+    <!-- CSV parsing library -->
+    <script src="https://cdn.jsdelivr.net/npm/papaparse@5.4.1/papaparse.min.js"></script>
 </head>
 <body>
     <div class="container">
@@ -39,6 +41,19 @@
 
         <!-- Search and Filters -->
         <div class="filters-section">
+            <!-- CSV Import Section -->
+            <div class="import-controls">
+                <div class="import-row">
+                    <label for="csvFileInput" class="form-label">Import Locations CSV</label>
+                    <input type="file" id="csvFileInput" class="form-control" accept=".csv,text/csv" />
+                </div>
+                <div class="import-actions">
+                    <button id="importCsvBtn" class="btn btn--secondary btn--sm" disabled>Import CSV</button>
+                    <button id="downloadTemplateBtn" class="btn btn--outline btn--sm">Download CSV template</button>
+                </div>
+                <div id="importStatus" class="status status--info" style="display:none;"></div>
+            </div>
+
             <div class="search-group">
                 <label for="searchInput" class="form-label">Search Courts</label>
                 <input type="text" class="form-control" id="searchInput" placeholder="Search by venue name...">
