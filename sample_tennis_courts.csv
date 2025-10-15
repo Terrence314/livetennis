@@ -1,0 +1,6 @@
+id,name,district,address,courtType,totalCourts,contact
+hk003,Central Tennis Club,Hong Kong Island,88 Queensway Central,Indoor,8,2525 1234
+kl002,Mong Kok Sports Centre,Kowloon,123 Nathan Road Mong Kok,Outdoor with Lighting,12,2398 5678
+nt002,Tai Po Sports Centre,New Territories,456 Tai Po Road,Outdoor,6,2656 9012
+hk004,Repulse Bay Tennis Courts,Hong Kong Island,789 Repulse Bay Road,Outdoor,4,2812 3456
+kl003,Tsim Sha Tsui Tennis Club,Kowloon,321 Salisbury Road,Indoor,10,2369 7890

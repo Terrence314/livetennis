@@ -37,6 +37,47 @@
             <span>Loading court data...</span>
         </div>
 
+        <!-- CSV Uploader Section -->
+        <div class="upload-section">
+            <div class="upload-header">
+                <h2>Import Location Data</h2>
+                <p>Upload a CSV file to update tennis court locations and information</p>
+            </div>
+            
+            <div class="upload-area" id="uploadArea">
+                <div class="upload-content">
+                    <div class="upload-icon">📁</div>
+                    <h3>Drop CSV file here or click to browse</h3>
+                    <p>Supported format: CSV files with location data</p>
+                    <input type="file" id="csvFileInput" accept=".csv" style="display: none;">
+                    <button class="btn btn--primary" id="browseBtn">Browse Files</button>
+                </div>
+            </div>
+            
+            <div class="upload-actions" id="uploadActions" style="display: none;">
+                <button class="btn btn--primary" id="importBtn">Import Data</button>
+                <button class="btn btn--secondary" id="cancelBtn">Cancel</button>
+            </div>
+            
+            <div class="upload-progress" id="uploadProgress" style="display: none;">
+                <div class="progress-bar">
+                    <div class="progress-fill" id="progressFill"></div>
+                </div>
+                <span class="progress-text" id="progressText">Processing...</span>
+            </div>
+            
+            <div class="upload-results" id="uploadResults" style="display: none;">
+                <h4>Import Results</h4>
+                <div class="results-content" id="resultsContent"></div>
+            </div>
+            
+            <div class="csv-template">
+                <h4>CSV Template</h4>
+                <p>Download the template to see the required format:</p>
+                <button class="btn btn--outline" id="downloadTemplate">Download Template</button>
+            </div>
+        </div>
+
         <!-- Search and Filters -->
         <div class="filters-section">
             <div class="search-group">
