@@ -1,0 +1,32 @@
+{
+  "name": "hk-tennis-courts-tracker",
+  "version": "1.0.0",
+  "description": "Real-time tennis court availability tracker for Hong Kong public courts",
+  "main": "app.js",
+  "scripts": {
+    "start": "python -m http.server 8000",
+    "dev": "python -m http.server 8000",
+    "build": "echo 'No build process needed for static site'",
+    "test": "echo 'No tests specified'"
+  },
+  "keywords": [
+    "tennis",
+    "hong-kong",
+    "courts",
+    "availability",
+    "real-time",
+    "tracker"
+  ],
+  "author": "Your Name",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/yourusername/hk-tennis-courts-tracker.git"
+  },
+  "bugs": {
+    "url": "https://github.com/yourusername/hk-tennis-courts-tracker/issues"
+  },
+  "homepage": "https://github.com/yourusername/hk-tennis-courts-tracker#readme",
+  "devDependencies": {},
+  "dependencies": {}
+}
