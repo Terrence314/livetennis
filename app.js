@@ -115,7 +115,11 @@ class TennisCourtTracker {
             courtTypeFilter: document.getElementById('courtTypeFilter'),
             availabilityFilter: document.getElementById('availabilityFilter'),
             courtsGrid: document.getElementById('courtsGrid'),
-            noResults: document.getElementById('noResults')
+            noResults: document.getElementById('noResults'),
+            csvFileInput: document.getElementById('csvFileInput'),
+            importCsvBtn: document.getElementById('importCsvBtn'),
+            downloadTemplateBtn: document.getElementById('downloadTemplateBtn'),
+            importStatus: document.getElementById('importStatus')
         };
     }
 
@@ -125,6 +129,21 @@ class TennisCourtTracker {
         this.elements.districtFilter.addEventListener('change', () => this.applyFilters());
         this.elements.courtTypeFilter.addEventListener('change', () => this.applyFilters());
         this.elements.availabilityFilter.addEventListener('change', () => this.applyFilters());
+
+        // CSV import UI events
+        if (this.elements.csvFileInput) {
+            this.elements.csvFileInput.addEventListener('change', () => {
+                const hasFile = this.elements.csvFileInput.files && this.elements.csvFileInput.files.length > 0;
+                this.elements.importCsvBtn.disabled = !hasFile;
+                this.setImportStatus('', 'info', false);
+            });
+        }
+        if (this.elements.importCsvBtn) {
+            this.elements.importCsvBtn.addEventListener('click', () => this.handleImportCsv());
+        }
+        if (this.elements.downloadTemplateBtn) {
+            this.elements.downloadTemplateBtn.addEventListener('click', () => this.downloadCsvTemplate());
+        }
     }
 
     updateCurrentTime() {
@@ -345,6 +364,128 @@ class TennisCourtTracker {
         
         this.elements.manualRefresh.disabled = false;
         this.elements.manualRefresh.innerHTML = '<span class="refresh-icon">↻</span> Refresh';
+    }
+
+    // ===== CSV Import =====
+    downloadCsvTemplate() {
+        const headers = [
+            'id','name','district','address','courtType','totalCourts','contact','timeSlots'
+        ];
+        const example = [
+            'ex001',
+            'Example Tennis Venue',
+            'Kowloon',
+            '123 Example Street',
+            'Outdoor',
+            '6',
+            '2123 4567',
+            // timeSlots as JSON string of array of objects with time, available, total, status
+            '"[{\"time\":\"07:00-08:00\",\"available\":2,\"total\":6,\"status\":\"available\"}]"'
+        ];
+        const csvContent = `${headers.join(',')}\n${example.join(',')}`;
+        const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = 'locations_template.csv';
+        a.click();
+        URL.revokeObjectURL(url);
+    }
+
+    setImportStatus(message, type = 'info', show = true) {
+        if (!this.elements.importStatus) return;
+        this.elements.importStatus.textContent = message;
+        this.elements.importStatus.classList.remove('status--info','status--success','status--warning','status--error');
+        this.elements.importStatus.classList.add(`status--${type}`);
+        this.elements.importStatus.style.display = show ? 'inline-flex' : 'none';
+    }
+
+    handleImportCsv() {
+        const file = this.elements.csvFileInput?.files?.[0];
+        if (!file) {
+            this.setImportStatus('Please choose a CSV file.', 'warning', true);
+            return;
+        }
+
+        this.elements.importCsvBtn.disabled = true;
+        this.setImportStatus('Parsing CSV...', 'info', true);
+
+        Papa.parse(file, {
+            header: true,
+            skipEmptyLines: true,
+            transformHeader: h => h.trim(),
+            complete: (results) => {
+                try {
+                    const venuesFromCsv = this.mapCsvRowsToVenues(results.data);
+                    const mergeReport = this.mergeImportedVenues(venuesFromCsv);
+                    this.applyFilters();
+                    this.setImportStatus(`Imported ${mergeReport.added} new, updated ${mergeReport.updated}, skipped ${mergeReport.skipped}.`, 'success', true);
+                } catch (e) {
+                    console.error(e);
+                    this.setImportStatus(`Import failed: ${e.message}`, 'error', true);
+                } finally {
+                    this.elements.importCsvBtn.disabled = false;
+                }
+            },
+            error: (err) => {
+                console.error(err);
+                this.setImportStatus(`Parse error: ${err.message}`, 'error', true);
+                this.elements.importCsvBtn.disabled = false;
+            }
+        });
+    }
+
+    mapCsvRowsToVenues(rows) {
+        if (!Array.isArray(rows)) return [];
+        const venues = [];
+        for (const row of rows) {
+            // Expected columns
+            const id = (row.id || '').toString().trim();
+            const name = (row.name || '').toString().trim();
+            const district = (row.district || '').toString().trim();
+            const address = (row.address || '').toString().trim();
+            const courtType = (row.courtType || '').toString().trim();
+            const totalCourts = Number(row.totalCourts || 0);
+            const contact = (row.contact || '').toString().trim();
+            let timeSlots = [];
+            const timeSlotsRaw = row.timeSlots;
+            if (typeof timeSlotsRaw === 'string' && timeSlotsRaw.trim().length > 0) {
+                try {
+                    timeSlots = JSON.parse(timeSlotsRaw);
+                } catch (_) {
+                    // try to recover simple semicolon format: 07:00-08:00|2|6|available;08:00-09:00|0|6|full
+                    timeSlots = timeSlotsRaw.split(';').map(s => s.trim()).filter(Boolean).map(s => {
+                        const [time, available, total, status] = s.split('|');
+                        return { time, available: Number(available), total: Number(total), status };
+                    });
+                }
+            }
+
+            if (!id || !name) {
+                continue; // skip invalid rows
+            }
+            venues.push({ id, name, district, address, courtType, totalCourts, contact, timeSlots });
+        }
+        return venues;
+    }
+
+    mergeImportedVenues(importedVenues) {
+        let added = 0; let updated = 0; let skipped = 0;
+        const byId = new Map(this.venues.map(v => [v.id, v]));
+        for (const v of importedVenues) {
+            if (!v.id) { skipped++; continue; }
+            if (byId.has(v.id)) {
+                const existing = byId.get(v.id);
+                Object.assign(existing, v);
+                updated++;
+            } else {
+                this.venues.push(v);
+                added++;
+            }
+        }
+        // After merge, update last updated and filtered list
+        this.updateLastUpdated();
+        return { added, updated, skipped };
     }
 }
 

@@ -761,6 +761,24 @@ select.form-control {
   box-shadow: var(--shadow-sm);
 }
 
+/* Import controls */
+.import-controls {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-12);
+  margin-bottom: var(--space-20);
+}
+
+.import-actions {
+  display: flex;
+  gap: var(--space-12);
+  flex-wrap: wrap;
+}
+
+#importStatus {
+  margin-top: var(--space-8);
+}
+
 .search-group {
   margin-bottom: var(--space-20);
 }
